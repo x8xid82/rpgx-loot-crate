@@ -1,0 +1,87 @@
+<div class="lc-view lc-craft-list-view">
+
+  <div class="lc-view-header">
+    <h2><i class="fas fa-hammer"></i> Crafting</h2>
+    <button id="lc-new-craft-btn" class="lc-btn lc-btn-primary">
+      <i class="fas fa-plus"></i> Begin Crafting
+    </button>
+  </div>
+
+  {{#unless isGM}}
+  <div class="lc-rest-bar">
+    <p class="lc-rest-info"><i class="fas fa-moon"></i> Click Rest to report a rest period and progress your active crafts.</p>
+    <button id="lc-rest-btn" class="lc-btn lc-btn-rest"><i class="fas fa-bed"></i> Rest</button>
+  </div>
+  {{/unless}}
+
+  {{#if crafts.length}}
+  <div class="lc-craft-list">
+    {{#each crafts}}
+    <div class="lc-craft-row {{this.status}} {{#if this.isGMClickable}}lc-craft-row-clickable{{/if}}"
+         data-craft-id="{{this.id}}"
+         {{#if this.isGMClickable}}title="Click to review / edit"{{/if}}>
+
+      <div class="lc-craft-icon">
+        {{#if (eq this.status 'ready')}}
+          <i class="fas fa-star craft-ready-icon"></i>
+        {{else if (eq this.status 'complete')}}
+          <i class="fas fa-check-circle craft-complete-icon"></i>
+        {{else}}
+          <i class="fas fa-hourglass-half craft-pending-icon"></i>
+        {{/if}}
+      </div>
+
+      <div class="lc-craft-info">
+        <div class="lc-craft-name">
+          {{#if (eq this.status 'pending')}}
+            <span class="lc-obfuscated">??? ??? ???</span>
+          {{else}}
+            {{this.resolvedName}}
+          {{/if}}
+        </div>
+        <div class="lc-craft-meta">
+          <span class="lc-craft-actor">{{this.actorName}}</span>
+          <span class="lc-craft-status status-{{this.status}}">{{this.status}}</span>
+          {{#if (eq this.status 'pending')}}
+          <span class="lc-craft-rests">
+            <i class="fas fa-moon"></i> {{this.restsRemaining}} rest{{#if (gt this.restsRemaining 1)}}s{{/if}} remaining
+          </span>
+          {{/if}}
+        </div>
+      </div>
+
+      <div class="lc-craft-actions">
+        {{!-- GM: Award button on ready items --}}
+        {{#if (and ../isGM (eq this.status 'ready'))}}
+        <button class="lc-complete-craft-btn lc-btn lc-btn-gold" data-craft-id="{{this.id}}">
+          <i class="fas fa-gift"></i> Award
+        </button>
+        {{/if}}
+
+        {{!-- GM: Advance rest button on pending items --}}
+        {{#if (and ../isGM (eq this.status 'pending'))}}
+        <button class="lc-advance-craft-btn lc-btn lc-btn-secondary" data-craft-id="{{this.id}}"
+                title="Advance rest manually (bypasses player rest button)">
+          <i class="fas fa-forward"></i> Advance
+        </button>
+        {{/if}}
+
+        {{!-- Delete button — always visible (completed items can be cleared too) --}}
+        <button class="lc-cancel-craft-btn lc-icon-btn danger" data-craft-id="{{this.id}}"
+          title="{{#if (eq this.status 'submitted')}}Cancel and refund{{else if (eq this.status 'pending')}}Cancel and refund{{else}}Remove{{/if}}">
+          <i class="fas fa-trash-alt"></i>
+        </button>
+      </div>
+
+    </div>
+    {{/each}}
+  </div>
+  {{else}}
+  <div class="lc-empty-state">
+    <i class="fas fa-hammer lc-empty-icon"></i>
+    <p>No active crafts.</p>
+    <p class="lc-empty-sub">Begin crafting to create custom items for your characters.</p>
+  </div>
+  {{/if}}
+
+</div>

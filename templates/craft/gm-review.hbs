@@ -1,0 +1,70 @@
+<div class="lc-gm-review">
+
+  <div class="lc-review-header">
+    <h3><i class="fas fa-hammer"></i> Craft Request</h3>
+    <p><strong>{{actorName}}</strong> has submitted a crafting request.</p>
+  </div>
+
+  <div class="lc-review-body">
+
+    <div class="lc-review-section">
+      <h4><i class="fas fa-coins"></i> Currency Invested</h4>
+      <p class="lc-currency-display-text">{{currencyDisplay}}</p>
+    </div>
+
+    <div class="lc-review-section">
+      <h4><i class="fas fa-flask"></i> Materials</h4>
+      {{#if materials.length}}
+      <div class="lc-materials-review-list">
+        {{#each materials}}
+        <div class="lc-material-review-row">
+          <img src="{{this.img}}" width="20" height="20">
+          <span>{{this.name}}</span>
+        </div>
+        {{/each}}
+      </div>
+      {{else}}
+      <p class="lc-muted">No materials provided.</p>
+      {{/if}}
+    </div>
+
+    <div class="lc-review-section">
+      <h4><i class="fas fa-scroll"></i> Requested Item Type</h4>
+      <p>
+        {{#if targetType}}
+          {{targetType}}
+        {{else}}
+          <em class="lc-muted">Not specified — you or AI will decide on award</em>
+        {{/if}}
+      </p>
+    </div>
+
+    <div class="lc-review-section">
+      <h4><i class="fas fa-gavel"></i> GM Decision</h4>
+
+      <div class="lc-form-group">
+        <label>Rests Required to Complete</label>
+        <p class="lc-field-hint">Enter the number of long rests needed based on your interpretation of any skill check.</p>
+        <input type="number" id="lc-gm-rests-required" min="1" value="3" style="width:80px">
+      </div>
+
+      <div class="lc-form-group">
+        <label>Item Type <span class="lc-optional">(optional)</span></label>
+        <p class="lc-field-hint">Specify the type of item to craft — Ring, Shortsword, Shield, Potion, Armor, etc. Leave blank and the AI will decide based on the materials and currency invested.</p>
+        <input type="text" id="lc-gm-item-type" placeholder="Ring, Shortsword, Equipment..."
+               value="{{targetType}}">
+      </div>
+    </div>
+
+  </div>
+
+  <div class="lc-review-actions">
+    <button id="lc-craft-deny-btn" class="lc-btn lc-btn-danger">
+      <i class="fas fa-times"></i> Deny
+    </button>
+    <button id="lc-craft-approve-btn" class="lc-btn lc-btn-primary">
+      <i class="fas fa-check"></i> Approve
+    </button>
+  </div>
+
+</div>

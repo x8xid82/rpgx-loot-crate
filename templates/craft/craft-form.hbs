@@ -1,0 +1,85 @@
+<div class="lc-view lc-craft-form-view">
+
+  <div class="lc-view-header">
+    <button class="lc-back-btn lc-icon-btn" title="Back"><i class="fas fa-arrow-left"></i></button>
+    <h2>Begin Crafting</h2>
+  </div>
+
+  <div class="lc-form lc-craft-form">
+
+    {{!-- Owner --}}
+    <div class="lc-form-group">
+      <label>Crafting Character</label>
+      <div id="lc-craft-owner-zone" class="lc-drop-zone lc-owner-drop-zone">
+        {{#if craftOwner}}
+        <div class="lc-owner-chip" data-actor-id="{{craftOwner.id}}">
+          <img src="{{craftOwner.img}}" width="20" height="20">
+          <span>{{craftOwner.name}}</span>
+          <button class="lc-chip-remove" type="button">×</button>
+        </div>
+        {{else}}
+        <div class="lc-drop-placeholder">
+          <i class="fas fa-user-plus"></i>
+          <span>Drop your character here</span>
+        </div>
+        {{/if}}
+      </div>
+    </div>
+
+    {{!-- Currency --}}
+    <div class="lc-form-group">
+      <label>Currency to Invest</label>
+      <p class="lc-field-hint">Removed from your character when you submit. Refunded if the GM denies.</p>
+      <div class="lc-currency-invest-row">
+        {{#each currencies}}
+        <div class="lc-currency-input-row inline">
+          <input type="number" id="lc-craft-currency-{{this.key}}" min="0" value="0" class="lc-currency-input small">
+          <label>{{this.abbr}}</label>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+
+    {{!-- Materials --}}
+    <div class="lc-form-group">
+      <label>Materials / Components</label>
+      <p class="lc-field-hint">Drag items from your inventory. They will be removed on submit and refunded if denied.</p>
+      <div id="lc-craft-materials-zone" class="lc-drop-zone lc-materials-zone">
+        {{#unless craftMaterials.length}}
+        <div class="lc-drop-placeholder">
+          <i class="fas fa-flask"></i>
+          <span>Drop materials here</span>
+        </div>
+        {{/unless}}
+        <div class="lc-materials-list">
+          {{#each craftMaterials}}
+          <div class="lc-material-chip" data-idx="{{@index}}">
+            <img src="{{this.img}}" width="20" height="20">
+            <span>{{this.name}}</span>
+            <button class="lc-chip-remove" data-idx="{{@index}}" type="button">×</button>
+          </div>
+          {{/each}}
+        </div>
+      </div>
+    </div>
+
+    {{!-- Item type goal (optional) --}}
+    <div class="lc-form-group">
+      <label>
+        What are you trying to make?
+        <span class="lc-optional">(optional)</span>
+      </label>
+      <p class="lc-field-hint">Leave blank and the GM (or AI) will decide based on your materials.</p>
+      <input type="text" id="lc-craft-target-type" placeholder="e.g. Cloak, Potion, Shortsword, Ring..." autocomplete="off">
+    </div>
+
+    <div class="lc-form-actions">
+      <button class="lc-back-btn lc-btn lc-btn-secondary">Cancel</button>
+      <button id="lc-craft-submit-btn" class="lc-btn lc-btn-primary">
+        <i class="fas fa-hammer"></i> Submit for GM Review
+      </button>
+    </div>
+
+  </div>
+
+</div>

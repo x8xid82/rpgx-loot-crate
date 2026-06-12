@@ -1,0 +1,165 @@
+<div class="lc-view lc-crate-view" data-crate-id="{{crate.id}}">
+
+  <div class="lc-view-header lc-crate-view-header">
+    <button class="lc-back-btn lc-icon-btn" title="Back"><i class="fas fa-arrow-left"></i></button>
+
+    <input
+      type="text"
+      id="lc-crate-name-edit"
+      class="lc-crate-name-input"
+      value="{{crate.name}}"
+      data-crate-id="{{crate.id}}"
+      autocomplete="off"
+      maxlength="60"
+      title="Click to rename"
+    >
+
+    <div id="lc-owners-strip" class="lc-owners-edit-strip" data-crate-id="{{crate.id}}">
+      {{#each owners}}
+      <div class="lc-owner-pip" data-actor-id="{{this.id}}" title="{{this.name}}">
+        <img src="{{this.img}}" class="lc-owner-avatar">
+        {{#if ../canWithdraw}}
+        <button class="lc-owner-remove-btn" data-actor-id="{{this.id}}" title="Remove {{this.name}}">×</button>
+        {{/if}}
+      </div>
+      {{/each}}
+      {{#if canWithdraw}}
+      <div class="lc-owner-add-group">
+        <div id="lc-add-owner-drop" class="lc-add-owner-drop" title="Drag a character here to add as owner">
+          <i class="fas fa-user-plus"></i>
+        </div>
+        <button id="lc-add-owner-btn" class="lc-add-owner-pick-btn" title="Pick from list">
+          <i class="fas fa-list"></i>
+        </button>
+      </div>
+      {{/if}}
+    </div>
+  </div>
+
+  <div class="lc-inner-tab-bar">
+    <button class="lc-crate-tab-btn active" data-crate-tab="items">
+      <i class="fas fa-scroll"></i> Items
+      <span class="lc-count-badge">{{crate.items.length}}</span>
+    </button>
+    <button class="lc-crate-tab-btn" data-crate-tab="currency">
+      <i class="fas fa-coins"></i> Bank
+    </button>
+  </div>
+
+  {{!-- Items Tab --}}
+  <div class="lc-crate-tab-pane active" data-crate-tab="items">
+    {{#if crate.items.length}}
+    <div class="lc-item-list">
+      {{#each crate.items}}
+      <div class="lc-item-row lc-item-inspectable" data-item-idx="{{@index}}" title="Click to inspect">
+        <img src="{{this.img}}" class="lc-item-img" alt="{{this.name}}">
+        <div class="lc-item-info">
+          <span class="lc-item-name">{{this.name}}</span>
+          <span class="lc-item-type">{{this.type}}</span>
+        </div>
+        <div class="lc-item-actions">
+          {{#if ../canWithdraw}}
+          <button class="lc-give-item-btn lc-icon-btn" data-item-idx="{{@index}}" title="Give to character">
+            <i class="fas fa-hand-holding"></i>
+          </button>
+          {{/if}}
+          {{#if ../isGM}}
+          <button class="lc-remove-item-btn lc-icon-btn danger" data-item-idx="{{@index}}" title="Delete item">
+            <i class="fas fa-times"></i>
+          </button>
+          {{/if}}
+        </div>
+      </div>
+      {{/each}}
+    </div>
+    {{else}}
+    <div class="lc-empty-state compact">
+      <i class="fas fa-scroll lc-empty-icon"></i>
+      <p>No items in this crate yet.</p>
+    </div>
+    {{/if}}
+
+    {{#if canWithdraw}}
+    <div id="lc-item-drop-zone" class="lc-drop-zone lc-item-drop-zone">
+      <i class="fas fa-plus-circle"></i>
+      <span>Drop items here to deposit</span>
+    </div>
+    {{/if}}
+  </div>
+
+  {{!-- Currency Tab --}}
+  <div class="lc-crate-tab-pane" data-crate-tab="currency">
+
+    <div class="lc-bank-balance">
+      <h4>Crate Balance</h4>
+      <div class="lc-currency-display">
+        {{#each currencies}}
+        <div class="lc-currency-item">
+          <span class="lc-currency-val">{{lookup ../crate.currency this.key}}</span>
+          <span class="lc-currency-label">{{this.abbr}}</span>
+        </div>
+        {{/each}}
+      </div>
+    </div>
+
+    {{#if isGM}}
+    <div class="lc-gm-currency-edit">
+      <h4><i class="fas fa-pen"></i> GM: Edit Balance Directly</h4>
+      <p class="lc-field-hint">Set the exact amounts without going through a character.</p>
+      <div class="lc-currency-invest-row" style="margin-top:6px">
+        {{#each currencies}}
+        <div class="lc-currency-input-row inline">
+          <input type="number" id="lc-gm-cur-{{this.key}}" min="0"
+            value="{{lookup ../crate.currency this.key}}" class="lc-currency-input small">
+          <label>{{this.abbr}}</label>
+        </div>
+        {{/each}}
+      </div>
+      <button id="lc-gm-currency-save-btn" class="lc-btn lc-btn-secondary" style="margin-top:8px">
+        <i class="fas fa-save"></i> Save Balance
+      </button>
+    </div>
+    {{/if}}
+
+    {{#if canWithdraw}}
+    <div class="lc-form-group">
+      <label>Character</label>
+      <select id="lc-currency-actor">
+        {{#each owners}}
+        <option value="{{this.id}}">{{this.name}}</option>
+        {{/each}}
+      </select>
+    </div>
+
+    <div class="lc-bank-row">
+      <div class="lc-bank-col">
+        <h5>Deposit</h5>
+        {{#each currencies}}
+        <div class="lc-currency-input-row">
+          <label>{{this.abbr}}</label>
+          <input type="number" id="lc-deposit-{{this.key}}" min="0" value="0" class="lc-currency-input">
+        </div>
+        {{/each}}
+        <button id="lc-deposit-btn" class="lc-btn lc-btn-primary full-width">
+          <i class="fas fa-arrow-down"></i> Deposit
+        </button>
+      </div>
+      <div class="lc-bank-divider"></div>
+      <div class="lc-bank-col">
+        <h5>Withdraw</h5>
+        {{#each currencies}}
+        <div class="lc-currency-input-row">
+          <label>{{this.abbr}}</label>
+          <input type="number" id="lc-withdraw-{{this.key}}" min="0" value="0" class="lc-currency-input">
+        </div>
+        {{/each}}
+        <button id="lc-withdraw-btn" class="lc-btn lc-btn-secondary full-width">
+          <i class="fas fa-arrow-up"></i> Withdraw
+        </button>
+      </div>
+    </div>
+    {{/if}}
+
+  </div>
+
+</div>

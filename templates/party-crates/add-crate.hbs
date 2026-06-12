@@ -1,0 +1,35 @@
+<div class="lc-view lc-add-crate-view">
+
+  <div class="lc-view-header">
+    <button class="lc-back-btn lc-icon-btn" title="Back"><i class="fas fa-arrow-left"></i></button>
+    <h2>New Loot Crate</h2>
+  </div>
+
+  <div class="lc-form">
+
+    <div class="lc-form-group">
+      <label for="lc-crate-name">Crate Name</label>
+      <input type="text" id="lc-crate-name" placeholder="e.g. Party Vault, Dragon Hoard..." maxlength="60" autocomplete="off">
+    </div>
+
+    <div class="lc-form-group">
+      <label>Crate Owners</label>
+      <p class="lc-field-hint">Drag characters from the sidebar to add them as owners.</p>
+      <div id="lc-owner-drop-zone" class="lc-drop-zone lc-owner-drop-zone">
+        <div class="lc-drop-placeholder">
+          <i class="fas fa-user-plus"></i>
+          <span>Drop characters here</span>
+        </div>
+      </div>
+    </div>
+
+    <div class="lc-form-actions">
+      <button class="lc-back-btn lc-btn lc-btn-secondary">Cancel</button>
+      <button id="lc-save-crate-btn" class="lc-btn lc-btn-primary">
+        <i class="fas fa-save"></i> Save Crate
+      </button>
+    </div>
+
+  </div>
+
+</div>

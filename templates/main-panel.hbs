@@ -1,0 +1,42 @@
+<div class="lc-app-shell">
+
+  <nav class="lc-tab-bar">
+
+    <button class="lc-tab-btn {{#if (eq activeTab 'party-crates')}}active{{/if}}"
+            data-tab="party-crates" title="Party Loot Crates">
+      <i class="fas fa-box-open"></i>
+      <span>Loot Crates</span>
+      {{#unless isPro}}<span class="lc-free-badge">FREE</span>{{/unless}}
+    </button>
+
+    <button class="lc-tab-btn {{#if (eq activeTab 'trade')}}active{{/if}}"
+            data-tab="trade" title="Trade Items">
+      <i class="fas fa-exchange-alt"></i>
+      <span>Trade Items</span>
+      {{#unless isPro}}<span class="lc-free-badge">3-item</span>{{/unless}}
+    </button>
+
+    <button class="lc-tab-btn {{#if (eq activeTab 'craft')}}active{{/if}} {{#unless isPro}}lc-tab-locked{{/unless}}"
+            data-tab="craft" title="Craft Item">
+      <i class="fas fa-hammer"></i>
+      <span>Craft Item</span>
+      {{#unless isPro}}<i class="fas fa-lock lc-lock-icon"></i>{{/unless}}
+    </button>
+
+    {{!-- PRO badge + coins config on the right --}}
+    <div class="lc-tab-right">
+      {{#if isPro}}<span class="lc-pro-badge"><i class="fas fa-star"></i> PRO</span>{{/if}}
+      {{#if isGM}}
+      <button class="lc-tab-btn lc-currency-config-btn" title="Configure Currencies" style="flex:0;padding:10px 12px;">
+        <i class="fas fa-coins"></i>
+      </button>
+      {{/if}}
+    </div>
+
+  </nav>
+
+  <div class="lc-content-area">
+    <div class="lc-loading"><i class="fas fa-circle-notch fa-spin"></i></div>
+  </div>
+
+</div>

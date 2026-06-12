@@ -1,0 +1,153 @@
+<div class="lc-view lc-trade-screen" data-session-id="{{session.id}}">
+
+  <div class="lc-view-header">
+    <h2><i class="fas fa-handshake"></i> Trade in Progress</h2>
+    <button class="lc-trade-cancel-btn lc-btn lc-btn-danger">
+      <i class="fas fa-times"></i> Cancel
+    </button>
+  </div>
+
+  <div class="lc-trade-columns">
+
+    {{!-- Your side --}}
+    <div class="lc-trade-col lc-trade-my-col">
+      <h4 {{#if myActor}}class="lc-actor-sheet-link" data-actor-id="{{myActor.id}}" title="Open character sheet"{{/if}}>
+        {{#if myActor}}<img src="{{myActor.img}}" class="lc-actor-mini-img">{{/if}}
+        {{#if myActor}}{{myActor.name}}{{else}}You{{/if}}
+        <span class="lc-you-label">(You)</span>
+      </h4>
+
+      {{#if myConfirmed}}
+      <div class="lc-trade-confirmed-banner">
+        <i class="fas fa-check-circle"></i> Offer confirmed — waiting for them...
+      </div>
+      {{/if}}
+
+      {{!-- Items --}}
+      <div class="lc-trade-items lc-my-items">
+        {{#each session.myItems}}
+        <div class="lc-trade-item-row">
+          <img src="{{this.img}}" class="lc-item-img">
+          <span class="lc-item-name">{{this.name}}</span>
+          {{#unless ../myConfirmed}}
+          <button class="lc-trade-remove-item lc-icon-btn danger" data-idx="{{@index}}">
+            <i class="fas fa-times"></i>
+          </button>
+          {{/unless}}
+        </div>
+        {{else}}
+        <p class="lc-trade-empty-slot">Drop items here to offer them</p>
+        {{/each}}
+      </div>
+
+      {{!-- Drop zone (only when not confirmed) --}}
+      {{#unless myConfirmed}}
+      <div id="lc-my-item-drop-zone" class="lc-drop-zone compact">
+        <i class="fas fa-plus"></i> Add item
+        {{#unless isPro}}<span class="lc-item-limit-note">({{itemCount}}/3)</span>{{/unless}}
+      </div>
+      {{/unless}}
+
+      {{!-- Currency --}}
+      {{#if currencies.length}}
+      <div class="lc-trade-currency-section">
+        <div class="lc-trade-section-label"><i class="fas fa-coins"></i> Currency</div>
+        {{#if myConfirmed}}
+        <div class="lc-trade-currency-display">
+          {{#each myCurrencyDisplay}}
+          <div class="lc-trade-currency-chip {{#if this.value}}lc-cur-active{{/if}}">
+            <span class="lc-cur-val">{{this.value}}</span>
+            <span class="lc-cur-abbr">{{this.abbr}}</span>
+          </div>
+          {{/each}}
+        </div>
+        {{else}}
+        <div class="lc-trade-currency-inputs">
+          {{#each myCurrencyDisplay}}
+          <div class="lc-trade-currency-field">
+            <input type="number" class="lc-trade-currency-input lc-currency-input small"
+              data-key="{{this.key}}" min="0" step="1"
+              value="{{this.value}}" placeholder="0">
+            <label>{{this.abbr}}</label>
+          </div>
+          {{/each}}
+        </div>
+        {{/if}}
+      </div>
+      {{/if}}
+
+      {{!-- Action button: Confirm when unconfirmed, Unconfirm when confirmed --}}
+      {{#if myConfirmed}}
+      {{#unless bothConfirmed}}
+      <button class="lc-trade-edit-offer-btn lc-btn lc-btn-secondary full-width">
+        <i class="fas fa-undo"></i> Unconfirm — Edit Offer
+      </button>
+      {{/unless}}
+      {{else}}
+      <button id="lc-trade-confirm-btn" class="lc-btn lc-btn-primary full-width">
+        <i class="fas fa-check"></i> Confirm My Offer
+      </button>
+      {{/if}}
+    </div>
+
+    {{!-- Their side --}}
+    <div class="lc-trade-col lc-trade-their-col">
+      <h4 {{#if theirActor}}class="lc-actor-sheet-link" data-actor-id="{{theirActor.id}}" title="Open character sheet"{{/if}}>
+        {{#if theirActor}}<img src="{{theirActor.img}}" class="lc-actor-mini-img">{{/if}}
+        {{#if theirActor}}{{theirActor.name}}{{else}}Other party{{/if}}
+      </h4>
+
+      {{#if theirConfirmed}}
+      <div class="lc-trade-confirmed-banner">
+        <i class="fas fa-check-circle"></i> They confirmed their offer.
+      </div>
+      {{/if}}
+
+      {{!-- Their items --}}
+      <div class="lc-trade-items lc-their-items">
+        {{#each session.theirItems}}
+        <div class="lc-trade-item-row">
+          <img src="{{this.img}}" class="lc-item-img">
+          <span class="lc-item-name">{{this.name}}</span>
+        </div>
+        {{else}}
+        <p class="lc-trade-empty-slot">Nothing offered yet...</p>
+        {{/each}}
+      </div>
+
+      {{!-- Their currency --}}
+      {{#if currencies.length}}
+      <div class="lc-trade-currency-section">
+        <div class="lc-trade-section-label"><i class="fas fa-coins"></i> Currency</div>
+        <div class="lc-trade-currency-display">
+          {{#each theirCurrencyDisplay}}
+          <div class="lc-trade-currency-chip {{#if this.value}}lc-cur-active{{/if}}">
+            <span class="lc-cur-val">{{this.value}}</span>
+            <span class="lc-cur-abbr">{{this.abbr}}</span>
+          </div>
+          {{/each}}
+        </div>
+      </div>
+      {{/if}}
+    </div>
+
+  </div>
+
+  {{!-- Both confirmed footer --}}
+  {{#if bothConfirmed}}
+  <div class="lc-trade-footer">
+    <p class="lc-trade-ready-text">
+      <i class="fas fa-handshake"></i> Both parties have confirmed. Accept to complete the trade.
+    </p>
+    <div class="lc-trade-footer-actions">
+      <button class="lc-trade-edit-offer-btn lc-btn lc-btn-secondary">
+        <i class="fas fa-undo"></i> Unconfirm
+      </button>
+      <button id="lc-trade-accept-btn" class="lc-btn lc-btn-gold" style="flex:1">
+        <i class="fas fa-check-double"></i> Accept Trade
+      </button>
+    </div>
+  </div>
+  {{/if}}
+
+</div>

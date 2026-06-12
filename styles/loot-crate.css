@@ -1,0 +1,1047 @@
+/* =============================================================================
+   RPGX LOOT CRATE — MODULE STYLES
+   Deep navy theme, gold accent. Matches RPGX Quest Log family.
+   ============================================================================= */
+
+/* ── Floating button ─────────────────────────────────────────────────────── */
+
+#rpgx-loot-crate-btn {
+  position: fixed;
+  bottom: 19px;
+  left: 305px;
+  z-index: 100;
+  width: 36px;
+  height: 36px;
+  border-radius: 60%;
+  border: 1px solid rgba(34, 197, 94, 0.55);
+  background: linear-gradient(145deg, #2d2d2d, #1a1a1a);
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  box-shadow: 0 2px 12px rgba(0,0,0,0.6), 0 0 0 1px rgba(34,197,94,0.15);
+  transition: transform 0.2s ease, box-shadow 0.2s ease, border-color 0.2s ease;
+  padding: 0;
+}
+
+#rpgx-loot-crate-btn:hover {
+  border-color: rgba(34,197,94,0.9);
+  box-shadow: 0 2px 12px rgba(34,197,94,0.3), 0 0 0 2px rgba(34,197,94,0.25);
+  transform: scale(1.1);
+}
+
+#rpgx-loot-crate-btn:active { transform: translateY(0); }
+
+/* ── CSS variables ────────────────────────────────────────────────────────── */
+
+.rpgx-loot-crate-app {
+  --lc-bg:          #0e1422;
+  --lc-bg-card:     #131c34;
+  --lc-bg-hover:    #1a2540;
+  --lc-border:      #1e2c47;
+  --lc-accent:      #22c55e;
+  --lc-gold:        #d4a017;
+  --lc-gold-light:  #f0c040;
+  --lc-purple:      #7c3aed;
+  --lc-indigo:      #818cf8;
+  --lc-text:        #e2e8f0;
+  --lc-text-muted:  #8e9bb5;
+  --lc-text-dim:    #4a5a7a;
+  --lc-danger:      #ef4444;
+  --lc-radius:      6px;
+  --lc-radius-sm:   4px;
+}
+
+.rpgx-loot-crate-app .window-content {
+  background: var(--lc-bg);
+  padding: 0;
+  overflow: hidden;
+  color: var(--lc-text);
+}
+
+/* ── App shell ────────────────────────────────────────────────────────────── */
+
+.lc-app-shell {
+  display: flex;
+  flex-direction: column;
+  height: 100%;
+  overflow: hidden;
+}
+
+/* ── Tab bar ──────────────────────────────────────────────────────────────── */
+
+.lc-tab-bar {
+  display: flex;
+  background: #080e1a;
+  border-bottom: 2px solid var(--lc-border);
+  flex-shrink: 0;
+}
+
+.lc-tab-btn {
+  flex: 1;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  gap: 6px;
+  padding: 10px 8px;
+  background: transparent;
+  border: none;
+  border-bottom: 2px solid transparent;
+  margin-bottom: -2px;
+  color: var(--lc-text-muted);
+  cursor: pointer;
+  font-size: 0.84rem;
+  font-weight: 500;
+  transition: color 0.15s, border-color 0.15s;
+}
+
+.lc-tab-btn:hover { color: var(--lc-text); }
+
+.lc-tab-btn.active {
+  color: var(--lc-gold);
+  border-bottom-color: var(--lc-gold);
+  background: transparent;
+}
+
+.lc-tab-right {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+  padding-right: 4px;
+}
+
+.lc-pro-badge {
+  font-size: 0.67rem;
+  font-weight: 700;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  background: rgba(212,160,23,0.12);
+  border: 1px solid rgba(212,160,23,0.4);
+  border-radius: 20px;
+  padding: 3px 8px;
+  color: var(--lc-gold);
+  white-space: nowrap;
+}
+
+.lc-tab-btn.lc-tab-locked { opacity: 0.6; }
+
+.lc-lock-icon {
+  font-size: 0.68rem;
+  color: var(--lc-gold);
+}
+
+.lc-free-badge {
+  font-size: 0.6rem;
+  background: rgba(34,197,94,0.12);
+  color: var(--lc-accent);
+  border: 1px solid rgba(34,197,94,0.3);
+  border-radius: 3px;
+  padding: 1px 4px;
+  letter-spacing: 0.05em;
+}
+
+/* ── Content area ─────────────────────────────────────────────────────────── */
+
+.lc-content-area {
+  flex: 1;
+  overflow-y: auto;
+  overflow-x: hidden;
+}
+
+.lc-content-area::-webkit-scrollbar { width: 5px; }
+.lc-content-area::-webkit-scrollbar-track { background: var(--lc-bg); }
+.lc-content-area::-webkit-scrollbar-thumb { background: var(--lc-border); border-radius: 3px; }
+
+/* ── Loading spinner ──────────────────────────────────────────────────────── */
+
+.lc-loading {
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  height: 200px;
+  color: var(--lc-text-muted);
+  font-size: 1.4rem;
+}
+
+/* ── View container ───────────────────────────────────────────────────────── */
+
+.lc-view {
+  display: flex;
+  flex-direction: column;
+  min-height: 400px;
+}
+
+/* ── View header ──────────────────────────────────────────────────────────── */
+
+.lc-view-header {
+  display: flex;
+  align-items: center;
+  gap: 10px;
+  padding: 12px 16px;
+  background: var(--lc-bg-card);
+  border-bottom: 1px solid var(--lc-border);
+  flex-shrink: 0;
+}
+
+.lc-view-header h2 {
+  flex: 1;
+  margin: 0;
+  font-size: 0.95rem;
+  font-weight: 600;
+  color: var(--lc-text);
+  display: flex;
+  align-items: center;
+  gap: 8px;
+}
+
+.lc-view-header h2 i { color: var(--lc-gold); }
+
+.lc-view-header-actions { display: flex; align-items: center; gap: 8px; }
+
+/* ── Buttons ──────────────────────────────────────────────────────────────── */
+
+.lc-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  padding: 6px 14px;
+  border-radius: var(--lc-radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  font-size: 0.81rem;
+  font-weight: 500;
+  transition: background 0.14s, border-color 0.14s, color 0.14s, opacity 0.14s;
+  white-space: nowrap;
+  line-height: 1.4;
+}
+
+.lc-btn:disabled, .lc-btn.disabled { opacity: 0.38; cursor: not-allowed; pointer-events: none; }
+
+/* Primary = gold, matching Quest Log's action button style */
+.lc-btn-primary  { background: var(--lc-gold); color: #000; border-color: var(--lc-gold); font-weight: 600; }
+.lc-btn-primary:hover:not(:disabled)  { background: var(--lc-gold-light); border-color: var(--lc-gold-light); }
+
+.lc-btn-gold     { background: var(--lc-gold); color: #000; border-color: var(--lc-gold); font-weight: 600; }
+.lc-btn-gold:hover:not(:disabled)     { background: var(--lc-gold-light); border-color: var(--lc-gold-light); }
+
+.lc-btn-secondary { background: var(--lc-bg-card); color: var(--lc-text-muted); border-color: var(--lc-border); }
+.lc-btn-secondary:hover:not(:disabled) { background: var(--lc-bg-hover); color: var(--lc-text); border-color: #2e4166; }
+
+.lc-btn-danger   { background: transparent; color: var(--lc-danger); border-color: rgba(239,68,68,0.35); }
+.lc-btn-danger:hover:not(:disabled)   { background: rgba(239,68,68,0.12); border-color: var(--lc-danger); }
+
+.lc-btn-rest {
+  background: rgba(129,140,248,0.15);
+  color: var(--lc-indigo);
+  border-color: rgba(129,140,248,0.3);
+  font-weight: 500;
+}
+.lc-btn-rest:hover:not(:disabled) {
+  background: rgba(129,140,248,0.25);
+  border-color: rgba(129,140,248,0.6);
+}
+
+.lc-icon-btn {
+  width: 28px; height: 28px; padding: 0;
+  display: inline-flex; align-items: center; justify-content: center;
+  border-radius: var(--lc-radius-sm);
+  border: 1px solid transparent;
+  cursor: pointer;
+  color: var(--lc-text-muted);
+  background: transparent;
+  transition: color 0.13s, background 0.13s, border-color 0.13s;
+  font-size: 0.8rem;
+}
+.lc-icon-btn:hover        { color: var(--lc-text); background: var(--lc-bg-hover); border-color: var(--lc-border); }
+.lc-icon-btn.danger:hover { color: var(--lc-danger); background: rgba(239,68,68,0.09); border-color: rgba(239,68,68,0.3); }
+
+.lc-tier-badge {
+  font-size: 0.72rem; color: var(--lc-text-muted); background: var(--lc-bg-hover);
+  border: 1px solid var(--lc-border); border-radius: 4px; padding: 2px 8px;
+}
+
+.lc-tier-note {
+  font-size: 0.76rem; color: var(--lc-text-muted); display: flex; align-items: center;
+  gap: 6px; padding: 6px 10px; background: rgba(212,160,23,0.06);
+  border: 1px solid rgba(212,160,23,0.15); border-radius: var(--lc-radius-sm);
+}
+.lc-tier-note i { color: var(--lc-gold); }
+
+.full-width { width: 100%; justify-content: center; }
+
+/* ── Forms ────────────────────────────────────────────────────────────────── */
+
+.lc-form { padding: 14px 16px; display: flex; flex-direction: column; gap: 14px; }
+
+.lc-form-group { display: flex; flex-direction: column; gap: 5px; }
+
+.lc-form-group label {
+  font-size: 0.77rem; font-weight: 600; color: var(--lc-text-muted);
+  text-transform: uppercase; letter-spacing: 0.05em;
+}
+
+.lc-field-hint { margin: 0; font-size: 0.74rem; color: var(--lc-text-dim); }
+
+.lc-form-group input[type="text"],
+.lc-form-group input[type="number"],
+.lc-form-group select,
+.lc-form input[type="text"],
+.lc-form input[type="number"],
+.lc-form select {
+  background: var(--lc-bg-card); border: 1px solid var(--lc-border);
+  border-radius: var(--lc-radius-sm); color: var(--lc-text); padding: 6px 9px;
+  font-size: 0.83rem; transition: border-color 0.14s;
+}
+
+.lc-form-group input[type="text"]:focus,
+.lc-form-group input[type="number"]:focus,
+.lc-form-group select:focus,
+.lc-form input[type="text"]:focus,
+.lc-form input[type="number"]:focus,
+.lc-form select:focus {
+  outline: none; border-color: var(--lc-gold);
+}
+
+.lc-form-group select option, .lc-form select option { background: #131c34; }
+
+.lc-optional { font-weight: 400; color: var(--lc-text-dim); text-transform: none; letter-spacing: 0; font-size: 0.8em; }
+
+.lc-form-actions { display: flex; gap: 9px; justify-content: flex-end; padding-top: 4px; }
+
+/* ── Drop zones ───────────────────────────────────────────────────────────── */
+
+.lc-drop-zone {
+  border: 2px dashed var(--lc-border); border-radius: var(--lc-radius);
+  background: var(--lc-bg); min-height: 52px;
+  display: flex; align-items: center; justify-content: center;
+  gap: 8px; color: var(--lc-text-dim); font-size: 0.8rem;
+  transition: border-color 0.14s, background 0.14s, color 0.14s;
+  padding: 8px;
+}
+.lc-drop-zone.compact { min-height: 34px; padding: 5px 10px; }
+.lc-drop-zone.lc-drag-over { border-color: var(--lc-gold); background: rgba(212,160,23,0.07); color: var(--lc-gold); }
+
+.lc-drop-placeholder { display: flex; align-items: center; gap: 6px; }
+
+/* ── Chips ────────────────────────────────────────────────────────────────── */
+
+.lc-owner-chip, .lc-material-chip {
+  display: inline-flex; align-items: center; gap: 5px;
+  background: var(--lc-bg-hover); border: 1px solid var(--lc-border);
+  border-radius: 20px; padding: 3px 8px 3px 5px; font-size: 0.78rem; color: var(--lc-text);
+}
+.lc-owner-chip img, .lc-material-chip img { border-radius: 50%; }
+
+.lc-chip-remove {
+  background: none; border: none; padding: 0; margin-left: 1px;
+  cursor: pointer; color: var(--lc-text-dim); font-size: 0.85rem; line-height: 1;
+  transition: color 0.12s;
+}
+.lc-chip-remove:hover { color: var(--lc-danger); }
+
+.lc-owner-drop-zone { flex-wrap: wrap; gap: 6px; justify-content: flex-start; }
+
+/* ── Empty state ──────────────────────────────────────────────────────────── */
+
+.lc-empty-state {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 8px; padding: 50px 20px; text-align: center; flex: 1;
+}
+.lc-empty-state.compact { padding: 28px 20px; }
+.lc-empty-icon { font-size: 2.2rem; color: var(--lc-text-dim); opacity: 0.5; }
+.lc-empty-state p { margin: 0; color: var(--lc-text-muted); font-size: 0.86rem; }
+.lc-empty-sub { color: var(--lc-text-dim) !important; font-size: 0.77rem !important; }
+
+/* ── Crate list ───────────────────────────────────────────────────────────── */
+
+.lc-crate-list { padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+
+.lc-crate-row {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+  background: var(--lc-bg-card); border: 1px solid var(--lc-border); border-radius: var(--lc-radius);
+  cursor: pointer; transition: border-color 0.14s, background 0.14s;
+}
+.lc-crate-row:hover { border-color: var(--lc-gold); background: var(--lc-bg-hover); }
+
+.lc-crate-icon { color: var(--lc-gold); font-size: 1.05rem; width: 22px; text-align: center; flex-shrink: 0; }
+
+.lc-crate-info { flex: 1; min-width: 0; }
+.lc-crate-name { font-weight: 600; font-size: 0.88rem; color: var(--lc-text); }
+.lc-crate-meta { display: flex; gap: 14px; margin-top: 2px; font-size: 0.72rem; color: var(--lc-text-muted); }
+.lc-crate-meta i { margin-right: 3px; color: var(--lc-text-dim); }
+
+.lc-crate-actions { display: flex; align-items: center; gap: 4px; }
+.lc-crate-arrow { color: var(--lc-text-dim); font-size: 0.75rem; }
+
+/* ── Inner tab bar (crate view) ───────────────────────────────────────────── */
+
+.lc-inner-tab-bar {
+  display: flex; border-bottom: 1px solid var(--lc-border);
+  background: var(--lc-bg-card); padding: 0 12px; flex-shrink: 0;
+}
+
+.lc-crate-tab-btn {
+  display: flex; align-items: center; gap: 6px;
+  padding: 8px 12px; background: transparent; border: none;
+  border-bottom: 2px solid transparent; margin-bottom: -1px;
+  color: var(--lc-text-muted); cursor: pointer; font-size: 0.82rem;
+  transition: color 0.14s, border-color 0.14s;
+}
+.lc-crate-tab-btn:hover { color: var(--lc-text); }
+.lc-crate-tab-btn.active { color: var(--lc-gold); border-bottom-color: var(--lc-gold); }
+
+.lc-count-badge { background: rgba(212,160,23,0.14); color: var(--lc-gold); border-radius: 10px; padding: 1px 6px; font-size: 0.69rem; }
+
+.lc-crate-tab-pane { display: none; padding: 10px; flex-direction: column; gap: 10px; }
+.lc-crate-tab-pane.active { display: flex; }
+
+/* ── Item list ────────────────────────────────────────────────────────────── */
+
+.lc-item-list { display: flex; flex-direction: column; gap: 3px; }
+
+.lc-item-row {
+  display: flex; align-items: center; gap: 9px; padding: 6px 8px;
+  background: var(--lc-bg-card); border: 1px solid var(--lc-border);
+  border-radius: var(--lc-radius-sm); transition: border-color 0.14s;
+}
+.lc-item-row:hover { border-color: #2e4166; }
+.lc-item-img { width: 28px; height: 28px; border-radius: 3px; object-fit: cover; flex-shrink: 0; }
+
+.lc-item-info { flex: 1; min-width: 0; }
+.lc-item-name { font-size: 0.84rem; font-weight: 500; color: var(--lc-text); display: block; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.lc-item-type { font-size: 0.7rem; color: var(--lc-text-dim); text-transform: capitalize; }
+.lc-item-actions { display: flex; gap: 3px; }
+.lc-item-drop-zone { margin-top: 6px; }
+
+/* ── Currency ─────────────────────────────────────────────────────────────── */
+
+.lc-currency-display { display: flex; flex-wrap: wrap; gap: 8px; }
+
+.lc-currency-item {
+  display: flex; flex-direction: column; align-items: center;
+  background: var(--lc-bg-card); border: 1px solid var(--lc-border);
+  border-radius: var(--lc-radius-sm); padding: 7px 12px; min-width: 46px;
+}
+.lc-currency-val { font-size: 1rem; font-weight: 700; color: var(--lc-gold); }
+.lc-currency-label { font-size: 0.68rem; color: var(--lc-text-muted); text-transform: uppercase; }
+
+.lc-bank-balance { margin-bottom: 12px; }
+.lc-bank-balance h4 { font-size: 0.77rem; text-transform: uppercase; letter-spacing: 0.05em; color: var(--lc-text-muted); margin: 0 0 8px 0; }
+
+.lc-bank-row { display: flex; gap: 14px; }
+.lc-bank-col { flex: 1; display: flex; flex-direction: column; gap: 7px; }
+.lc-bank-col h5 { font-size: 0.79rem; color: var(--lc-text-muted); margin: 0; text-transform: uppercase; letter-spacing: 0.04em; }
+.lc-bank-divider { width: 1px; background: var(--lc-border); }
+
+.lc-currency-input-row { display: flex; align-items: center; gap: 6px; }
+.lc-currency-input-row label { font-size: 0.73rem; color: var(--lc-text-muted); width: 26px; text-align: right; flex-shrink: 0; text-transform: uppercase; }
+
+.lc-currency-input {
+  flex: 1; background: var(--lc-bg-card); border: 1px solid var(--lc-border);
+  border-radius: var(--lc-radius-sm); color: var(--lc-text); padding: 4px 6px;
+  font-size: 0.8rem; text-align: right;
+}
+.lc-currency-input:focus { outline: none; border-color: var(--lc-gold); }
+.lc-currency-input.small { max-width: 66px; }
+
+.lc-currency-invest-row { display: flex; flex-wrap: wrap; gap: 10px; }
+.lc-currency-input-row.inline { flex-direction: column-reverse; align-items: center; gap: 3px; }
+.lc-currency-input-row.inline label { width: auto; text-align: center; }
+
+/* ── Owners strip ─────────────────────────────────────────────────────────── */
+
+.lc-crate-owners-strip { display: flex; gap: 3px; }
+.lc-owner-avatar { width: 28px; height: 28px; border-radius: 50%; border: 2px solid var(--lc-border); object-fit: cover; }
+
+/* ── PRO lock ─────────────────────────────────────────────────────────────── */
+
+.lc-pro-lock {
+  display: flex; flex-direction: column; align-items: center; justify-content: center;
+  gap: 10px; padding: 28px 24px; text-align: center; min-height: 360px;
+}
+.lc-pro-logo { width: 140px; height: auto; opacity: 0.9; margin-bottom: 4px; }
+.lc-pro-lock-icon { font-size: 2rem; color: var(--lc-gold); opacity: 0.7; }
+.lc-pro-lock h3 { margin: 0; color: var(--lc-text); font-size: 1rem; }
+.lc-pro-lock p { margin: 0; color: var(--lc-text-muted); font-size: 0.82rem; max-width: 320px; line-height: 1.5; }
+.lc-pro-lock-note { font-size: 0.74rem !important; opacity: 0.7; margin-top: 2px !important; }
+.lc-pro-lock-actions { display: flex; flex-direction: column; gap: 8px; width: 100%; max-width: 280px; margin-top: 4px; }
+.lc-btn-patreon {
+  background: rgba(249,80,0,0.15); border: 1px solid rgba(249,80,0,0.4); color: #f95000;
+  border-radius: 4px; padding: 8px 14px; cursor: pointer; font-size: 0.84rem; font-weight: 600;
+  text-decoration: none; display: flex; align-items: center; justify-content: center; gap: 7px;
+  transition: background 0.12s, border-color 0.12s;
+}
+.lc-btn-patreon:hover { background: rgba(249,80,0,0.28); border-color: rgba(249,80,0,0.7); }
+
+/* ── Rest bar ─────────────────────────────────────────────────────────────── */
+
+.lc-rest-bar {
+  display: flex; align-items: center; justify-content: space-between; gap: 12px;
+  padding: 9px 14px; background: rgba(129,140,248,0.05); border-bottom: 1px solid rgba(129,140,248,0.15);
+}
+.lc-rest-info { margin: 0; font-size: 0.78rem; color: var(--lc-text-muted); display: flex; align-items: center; gap: 6px; }
+.lc-rest-info i { color: var(--lc-indigo); }
+
+/* ── Craft list ───────────────────────────────────────────────────────────── */
+
+.lc-craft-list { padding: 8px; display: flex; flex-direction: column; gap: 4px; }
+
+.lc-craft-row {
+  display: flex; align-items: center; gap: 12px; padding: 10px 12px;
+  background: var(--lc-bg-card); border: 1px solid var(--lc-border); border-radius: var(--lc-radius);
+  transition: border-color 0.14s;
+}
+.lc-craft-row.ready { border-color: rgba(212,160,23,0.4); background: rgba(212,160,23,0.04); }
+
+.lc-craft-icon { font-size: 1.05rem; width: 22px; text-align: center; flex-shrink: 0; }
+.craft-ready-icon { color: var(--lc-gold); }
+.craft-pending-icon { color: var(--lc-indigo); }
+.craft-complete-icon { color: var(--lc-accent); }
+
+.lc-craft-info { flex: 1; min-width: 0; }
+.lc-craft-name { font-weight: 600; font-size: 0.88rem; color: var(--lc-text); }
+.lc-obfuscated { color: var(--lc-text-dim); font-style: italic; letter-spacing: 0.06em; }
+
+.lc-craft-meta { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 2px; font-size: 0.73rem; color: var(--lc-text-muted); align-items: center; }
+.lc-craft-rests { display: flex; align-items: center; gap: 4px; color: var(--lc-indigo); }
+
+.status-submitted { color: var(--lc-text-dim); font-style: italic; }
+.status-pending   { color: var(--lc-indigo); }
+.status-ready     { color: var(--lc-gold); font-weight: 600; }
+.status-complete  { color: var(--lc-accent); }
+
+/* ── Craft form — materials zone ──────────────────────────────────────────── */
+
+.lc-materials-zone { min-height: 78px; align-items: flex-start; flex-wrap: wrap; padding: 10px; }
+.lc-materials-list { display: flex; flex-wrap: wrap; gap: 6px; width: 100%; }
+
+/* ── Trade select ─────────────────────────────────────────────────────────── */
+
+.lc-trade-setup { padding: 20px 16px; display: flex; flex-direction: column; gap: 16px; }
+.lc-trade-arrow-row { display: flex; justify-content: center; color: var(--lc-gold); font-size: 1.15rem; padding: 4px 0; }
+
+/* ── Trade screen ─────────────────────────────────────────────────────────── */
+
+.lc-trade-columns { display: flex; flex: 1; overflow: hidden; }
+
+.lc-trade-col { flex: 1; display: flex; flex-direction: column; gap: 10px; padding: 14px; overflow-y: auto; }
+.lc-trade-my-col { border-right: 1px solid var(--lc-border); }
+
+.lc-trade-col h4 {
+  display: flex; align-items: center; gap: 7px; margin: 0; font-size: 0.86rem;
+  color: var(--lc-text); border-bottom: 1px solid var(--lc-border); padding-bottom: 8px;
+}
+.lc-actor-mini-img { width: 24px; height: 24px; border-radius: 50%; object-fit: cover; border: 1px solid var(--lc-border); }
+.lc-you-label { font-size: 0.72rem; color: var(--lc-text-dim); }
+
+.lc-trade-items { display: flex; flex-direction: column; gap: 4px; min-height: 70px; }
+.lc-trade-item-row {
+  display: flex; align-items: center; gap: 8px; padding: 6px 8px;
+  background: var(--lc-bg-card); border: 1px solid var(--lc-border); border-radius: var(--lc-radius-sm); font-size: 0.81rem;
+}
+.lc-trade-empty-slot { font-size: 0.76rem; color: var(--lc-text-dim); font-style: italic; padding: 10px; text-align: center; }
+.lc-trade-confirmed-banner {
+  display: flex; align-items: center; gap: 6px; font-size: 0.77rem; color: var(--lc-gold);
+  background: rgba(212,160,23,0.07); border: 1px solid rgba(212,160,23,0.2); border-radius: var(--lc-radius-sm); padding: 5px 9px;
+}
+.lc-item-limit-note { font-size: 0.7rem; color: var(--lc-text-dim); }
+
+/* ── Sub-app windows ──────────────────────────────────────────────────────── */
+
+.rpgx-craft-review-app .window-content,
+.rpgx-craft-award-app .window-content,
+.rpgx-trade-screen-app .window-content,
+.rpgx-trade-request-app .window-content,
+.rpgx-rest-prompt-app .window-content {
+  background: #0e1422;
+  color: #e2e8f0;
+  padding: 0;
+}
+
+/* ── GM review ────────────────────────────────────────────────────────────── */
+
+.lc-gm-review { display: flex; flex-direction: column; height: 100%; }
+
+.lc-review-header {
+  padding: 14px 16px; background: #131c34; border-bottom: 1px solid #1e2c47;
+}
+.lc-review-header h3 { margin: 0 0 4px 0; font-size: 0.98rem; color: #e2e8f0; display: flex; align-items: center; gap: 7px; }
+.lc-review-header h3 i { color: #d4a017; }
+.lc-review-header p { margin: 0; font-size: 0.83rem; color: #8e9bb5; }
+
+.lc-review-body { flex: 1; overflow-y: auto; padding: 12px 16px; display: flex; flex-direction: column; gap: 10px; }
+
+.lc-review-section {
+  background: #131c34; border: 1px solid #1e2c47; border-radius: 6px; padding: 10px 12px;
+}
+.lc-review-section h4 { margin: 0 0 7px 0; font-size: 0.76rem; text-transform: uppercase; letter-spacing: 0.05em; color: #8e9bb5; display: flex; align-items: center; gap: 5px; }
+.lc-review-section h4 i { color: #d4a017; }
+.lc-review-section p { margin: 0; font-size: 0.83rem; color: #e2e8f0; }
+
+.lc-review-actions { display: flex; gap: 10px; padding: 12px 16px; border-top: 1px solid #1e2c47; justify-content: flex-end; }
+
+.lc-materials-review-list { display: flex; flex-direction: column; gap: 4px; }
+.lc-material-review-row { display: flex; align-items: center; gap: 7px; font-size: 0.81rem; color: #e2e8f0; }
+
+.lc-currency-display-text { font-size: 0.86rem; color: #d4a017; font-weight: 600; margin: 0; }
+
+/* ── Craft award dialog ────────────────────────────────────────────────────── */
+
+.lc-craft-award-dialog { padding: 16px; display: flex; flex-direction: column; gap: 14px; }
+.lc-award-info { padding: 10px 12px; background: #131c34; border: 1px solid #1e2c47; border-radius: 6px; }
+.lc-award-info p { margin: 0; font-size: 0.83rem; color: #e2e8f0; }
+.lc-award-section { background: #131c34; border: 1px solid #1e2c47; border-radius: 6px; padding: 12px; display: flex; flex-direction: column; gap: 9px; }
+.lc-award-section h4 { margin: 0; font-size: 0.81rem; color: #e2e8f0; }
+.lc-award-divider { text-align: center; color: #4a5a7a; font-size: 0.77rem; }
+.lc-dropped-item { display: flex; align-items: center; gap: 7px; color: #e2e8f0; font-size: 0.81rem; }
+
+/* ── Trade request dialog ──────────────────────────────────────────────────── */
+
+.lc-trade-request-dialog { padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 16px; }
+.lc-trade-request-dialog p { margin: 0; font-size: 0.88rem; color: #e2e8f0; text-align: center; }
+.lc-trade-request-actions { display: flex; gap: 10px; }
+
+/* ── Rest prompt ───────────────────────────────────────────────────────────── */
+
+.lc-rest-prompt-dialog { padding: 20px; display: flex; flex-direction: column; align-items: center; gap: 10px; }
+.lc-rest-prompt-dialog p { margin: 0; font-size: 0.86rem; color: #e2e8f0; text-align: center; }
+.lc-rest-prompt-actions { display: flex; gap: 10px; margin-top: 4px; }
+
+/* ── Error box ─────────────────────────────────────────────────────────────── */
+
+.lc-error-box {
+  background: rgba(239,68,68,0.09); border: 1px solid rgba(239,68,68,0.28);
+  border-radius: 4px; color: #ef4444; padding: 8px 11px; font-size: 0.8rem;
+}
+
+/* ── Misc ──────────────────────────────────────────────────────────────────── */
+
+.lc-muted { color: #8e9bb5; font-size: 0.8rem; }
+.lc-hidden { display: none !important; }
+
+/* ── Inline crate name edit ───────────────────────────────────────────────── */
+
+.lc-crate-view-header { flex-wrap: nowrap; }
+
+.lc-crate-name-input {
+  flex: 1;
+  background: transparent;
+  border: 1px solid transparent;
+  border-radius: var(--lc-radius-sm);
+  color: var(--lc-text);
+  font-size: 0.95rem;
+  font-weight: 600;
+  padding: 3px 7px;
+  transition: background 0.14s, border-color 0.14s;
+  min-width: 0;
+}
+.lc-crate-name-input:hover {
+  background: var(--lc-bg-hover);
+  border-color: var(--lc-border);
+}
+.lc-crate-name-input:focus {
+  outline: none;
+  background: var(--lc-bg-card);
+  border-color: var(--lc-gold);
+}
+
+/* ── Editable owners strip ────────────────────────────────────────────────── */
+
+.lc-owners-edit-strip {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+  flex-shrink: 0;
+}
+
+.lc-owner-pip {
+  position: relative;
+  display: inline-flex;
+  align-items: center;
+}
+.lc-owner-pip:hover .lc-owner-remove-btn { opacity: 1; pointer-events: all; }
+
+.lc-owner-remove-btn {
+  position: absolute;
+  top: -5px;
+  right: -5px;
+  width: 14px;
+  height: 14px;
+  border-radius: 50%;
+  background: var(--lc-danger);
+  border: none;
+  color: #fff;
+  font-size: 0.6rem;
+  line-height: 1;
+  cursor: pointer;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 0;
+  opacity: 0;
+  pointer-events: none;
+  transition: opacity 0.14s;
+}
+
+.lc-add-owner-drop {
+  width: 28px;
+  height: 28px;
+  border-radius: 50%;
+  border: 2px dashed var(--lc-border);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--lc-text-dim);
+  font-size: 0.72rem;
+  cursor: default;
+  transition: border-color 0.14s, color 0.14s, background 0.14s;
+  flex-shrink: 0;
+}
+.lc-add-owner-drop.lc-drag-over {
+  border-color: var(--lc-gold);
+  color: var(--lc-gold);
+  background: rgba(212,160,23,0.1);
+}
+
+/* ── Inspectable item rows ────────────────────────────────────────────────── */
+
+.lc-item-row.lc-item-inspectable {
+  cursor: pointer;
+}
+.lc-item-row.lc-item-inspectable:hover {
+  border-color: var(--lc-gold);
+  background: var(--lc-bg-hover);
+}
+
+/* ── GM direct currency edit ──────────────────────────────────────────────── */
+
+.lc-gm-currency-edit {
+  border-top: 1px solid var(--lc-border);
+  padding-top: 12px;
+  margin-top: 4px;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.lc-gm-currency-edit h4 {
+  font-size: 0.76rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--lc-gold);
+  margin: 0;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+
+/* ── Public chat cards ────────────────────────────────────────────────────── */
+
+.lc-chat-card {
+  display: block;
+  font-size: 0.88rem;
+  line-height: 1.5;
+  padding: 2px 0;
+}
+.lc-chat-card i {
+  color: #d4a017;
+  margin-right: 4px;
+}
+
+/* ── Trade screen footer (both-confirmed state) ───────────────────────────── */
+
+.lc-trade-footer {
+  padding: 12px 16px;
+  border-top: 1px solid var(--lc-border);
+  background: rgba(212,160,23,0.05);
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
+.lc-trade-ready-text {
+  margin: 0;
+  font-size: 0.84rem;
+  color: var(--lc-gold);
+  display: flex;
+  align-items: center;
+  gap: 7px;
+}
+
+/* ── Clickable actor link in trade header ─────────────────────────────────── */
+
+.lc-actor-sheet-link {
+  cursor: pointer;
+}
+.lc-actor-sheet-link:hover .lc-actor-mini-img {
+  outline: 2px solid var(--lc-gold);
+  border-radius: 50%;
+}
+
+/* ── Edit offer inline button in confirmed banner ─────────────────────────── */
+
+.lc-trade-edit-offer-btn {
+  margin-left: auto;
+  padding: 2px 8px;
+  font-size: 0.75rem;
+}
+
+/* ── Trade currency section ───────────────────────────────────────────────── */
+
+.lc-trade-currency-section {
+  margin-top: 8px;
+  padding-top: 8px;
+  border-top: 1px solid var(--lc-border);
+}
+
+.lc-trade-section-label {
+  font-size: 0.72rem;
+  text-transform: uppercase;
+  letter-spacing: 0.05em;
+  color: var(--lc-text-muted);
+  margin-bottom: 6px;
+  display: flex;
+  align-items: center;
+  gap: 5px;
+}
+.lc-trade-section-label i { color: var(--lc-gold); }
+
+.lc-trade-currency-inputs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+
+.lc-trade-currency-field {
+  display: flex;
+  flex-direction: column-reverse;
+  align-items: center;
+  gap: 2px;
+}
+.lc-trade-currency-field label {
+  font-size: 0.67rem;
+  text-transform: uppercase;
+  color: var(--lc-text-muted);
+  letter-spacing: 0.05em;
+}
+.lc-trade-currency-field input {
+  width: 52px;
+}
+
+.lc-trade-currency-display {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+
+.lc-trade-currency-chip {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  background: var(--lc-bg-card);
+  border: 1px solid var(--lc-border);
+  border-radius: var(--lc-radius-sm);
+  padding: 3px 8px;
+  min-width: 40px;
+  opacity: 0.5;
+}
+.lc-trade-currency-chip.lc-cur-active {
+  opacity: 1;
+  border-color: rgba(212,160,23,0.35);
+  background: rgba(212,160,23,0.07);
+}
+.lc-cur-val {
+  font-size: 0.9rem;
+  font-weight: 700;
+  color: var(--lc-gold);
+  line-height: 1.2;
+}
+.lc-cur-abbr {
+  font-size: 0.62rem;
+  text-transform: uppercase;
+  color: var(--lc-text-muted);
+  letter-spacing: 0.04em;
+}
+
+/* ── Trade footer button row ──────────────────────────────────────────────── */
+
+.lc-trade-footer-actions {
+  display: flex;
+  gap: 8px;
+  align-items: stretch;
+}
+.lc-trade-footer-actions .lc-btn { padding: 8px 14px; }
+
+/* ── Craft award dialog ───────────────────────────────────────────────────── */
+
+.lc-craft-award-wrap { display:flex; flex-direction:column; gap:14px; padding:4px 0 8px 0; }
+
+.lc-craft-award-summary {
+  font-size:0.82rem; color:var(--lc-text-muted, #8e9bb5); margin:0;
+  border-bottom:1px solid var(--lc-border, #1e2c47); padding-bottom:10px;
+}
+.lc-craft-award-summary strong { color:var(--lc-text, #e2e8f0); }
+
+.lc-craft-award-section { display:flex; flex-direction:column; gap:7px; }
+
+.lc-craft-award-section-label {
+  display:flex; align-items:center; gap:7px;
+  font-size:0.74rem; text-transform:uppercase; letter-spacing:.05em;
+  color:var(--lc-text-muted, #8e9bb5); font-weight:600;
+}
+.lc-craft-award-section-label i { color:var(--lc-gold, #d4a017); }
+
+.lc-craft-award-hint {
+  margin:0; font-size:0.78rem; color:var(--lc-text-muted, #8e9bb5); line-height:1.45;
+}
+
+.lc-craft-ai-result {
+  background:var(--lc-bg-card, #131c34);
+  border:1px solid var(--lc-border, #1e2c47);
+  border-radius:6px; padding:10px 12px; min-height:52px;
+}
+
+.lc-craft-ai-loading {
+  display:flex; align-items:center; gap:8px;
+  color:var(--lc-text-muted, #8e9bb5); font-size:0.82rem;
+}
+
+.lc-craft-ai-name-row {
+  display:flex; align-items:center; gap:8px; margin-bottom:6px;
+}
+.lc-craft-ai-name-row label {
+  font-size:0.72rem; text-transform:uppercase; letter-spacing:.05em;
+  color:var(--lc-text-muted, #8e9bb5); flex-shrink:0; width:42px;
+}
+.lc-craft-ai-name-row input {
+  flex:1; background:var(--lc-bg, #0e1422); border:1px solid var(--lc-border, #1e2c47);
+  border-radius:4px; color:var(--lc-text, #e2e8f0); padding:4px 8px;
+  font-size:0.86rem; font-weight:600;
+}
+.lc-craft-ai-name-row input:focus { outline:none; border-color:var(--lc-gold, #d4a017); }
+
+.lc-craft-ai-desc { font-size:0.82rem; color:#c5cee0; line-height:1.5; margin:0; }
+.lc-craft-ai-desc p { margin:0; }
+
+.lc-craft-regen-btn {
+  margin-left:auto; background:none;
+  border:1px solid var(--lc-border, #1e2c47);
+  color:var(--lc-text-muted, #8e9bb5);
+  border-radius:4px; padding:2px 9px; cursor:pointer;
+  font-size:0.73rem; display:flex; align-items:center; gap:5px;
+  transition:.14s;
+}
+.lc-craft-regen-btn:hover { border-color:var(--lc-gold, #d4a017); color:var(--lc-gold, #d4a017); }
+
+.lc-craft-award-btn-secondary {
+  background:var(--lc-bg-card, #131c34); border:1px solid var(--lc-border, #1e2c47);
+  color:var(--lc-text-muted, #8e9bb5); border-radius:4px; padding:7px 14px;
+  cursor:pointer; font-size:0.82rem; width:100%;
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  transition:.14s;
+}
+.lc-craft-award-btn-secondary:hover { color:var(--lc-text, #e2e8f0); border-color:#2e4166; }
+
+.lc-craft-award-drop {
+  border:2px dashed var(--lc-border, #1e2c47); border-radius:6px;
+  padding:16px; text-align:center; color:var(--lc-text-dim, #4a5a7a);
+  font-size:0.82rem; cursor:default; transition:.14s;
+  display:flex; align-items:center; justify-content:center; gap:8px;
+  min-height:50px;
+}
+.lc-craft-award-drop.lc-drag-over { border-color:var(--lc-gold, #d4a017); background:rgba(212,160,23,.07); color:var(--lc-gold, #d4a017); }
+.lc-craft-award-drop.has-item { border-color:rgba(34,197,94,.4); border-style:solid; background:rgba(34,197,94,.05); }
+
+.lc-craft-award-drop-item { display:flex; align-items:center; gap:8px; }
+.lc-craft-award-drop-item strong { color:var(--lc-text, #e2e8f0); font-size:0.85rem; }
+
+.lc-craft-award-btn-primary {
+  background:var(--lc-gold, #d4a017); color:#000; border:none; border-radius:4px;
+  padding:8px 14px; cursor:pointer; font-size:0.85rem; font-weight:600; width:100%;
+  display:flex; align-items:center; justify-content:center; gap:7px;
+  transition:.14s; margin-top:6px;
+}
+.lc-craft-award-btn-primary:hover:not(:disabled) { background:var(--lc-gold-light, #f0c040); }
+.lc-craft-award-btn-primary:disabled { opacity:.35; cursor:not-allowed; }
+
+/* ── Craft row action group ───────────────────────────────────────────────── */
+
+.lc-craft-actions {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  flex-shrink: 0;
+}
+
+/* ── Clickable craft rows (GM review) ─────────────────────────────────────── */
+
+.lc-craft-row.lc-craft-row-clickable {
+  cursor: pointer;
+}
+.lc-craft-row.lc-craft-row-clickable:hover {
+  border-color: var(--lc-indigo);
+  background: rgba(129,140,248,0.05);
+}
+
+/* ── Tab border hard reset — kill any Foundry default button borders ──────── */
+.lc-tab-btn,
+.lc-tab-btn:hover,
+.lc-tab-btn:focus,
+.lc-tab-btn:active {
+  border-left:  none !important;
+  border-right: none !important;
+  border-top:   none !important;
+  outline:      none !important;
+  box-shadow:   none !important;
+}
+
+/* ── Owner add group ──────────────────────────────────────────────────────── */
+.lc-owner-add-group {
+  display: flex;
+  align-items: center;
+  gap: 4px;
+}
+
+.lc-add-owner-pick-btn {
+  width: 28px; height: 28px;
+  background: var(--lc-bg-card, #131c34);
+  border: 1px solid var(--lc-border, #1e2c47);
+  border-radius: 50%;
+  color: var(--lc-text-muted, #8e9bb5);
+  display: flex; align-items: center; justify-content: center;
+  cursor: pointer; font-size: 0.7rem;
+  transition: .14s;
+  flex-shrink: 0;
+}
+.lc-add-owner-pick-btn:hover {
+  color: var(--lc-gold, #d4a017);
+  border-color: rgba(212,160,23,.4);
+}
+
+/* ── Award dialog: window-content scrolls naturally (dialogs only) ────────── */
+/* .app.window-app targets legacy Dialog instances; .application targets main app */
+.app.window-app.rpgx-loot-crate-app .window-content {
+  overflow-y: auto;
+}
+
+
+/* ── Collapse empty dialog button bar (buttons:{} produces a blank strip) ─── */
+.rpgx-loot-crate-app.dialog .dialog-buttons:empty,
+.rpgx-loot-crate-app.dialog .dialog-buttons:not(:has(button)) {
+  padding: 0 !important;
+  min-height: 0 !important;
+  height: 10px !important;
+  border-top: none !important;
+}
+
+/* ── Currency config button area — 1/2 height ─────────────────────────────── */
+.lc-currency-dialog.dialog .dialog-buttons {
+  padding: 5px 8px !important;
+  gap: 4px !important;
+}
+.lc-currency-dialog.dialog .dialog-buttons button {
+  padding: 4px 10px !important;
+  min-height: 0 !important;
+  font-size: 0.84rem !important;
+  line-height: 1.4 !important;
+}

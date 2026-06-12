@@ -1,0 +1,45 @@
+<div class="lc-view lc-trade-select-view">
+
+  <div class="lc-view-header">
+    <h2><i class="fas fa-exchange-alt"></i> Trade Items</h2>
+  </div>
+
+  <div class="lc-trade-setup">
+
+    <div class="lc-form-group">
+      <label>Your Character</label>
+      <p class="lc-field-hint">Must have a token in the current scene.</p>
+      <select id="lc-trade-my-actor">
+        <option value="">— Select your character —</option>
+        {{#each myActors}}
+        <option value="{{this.id}}">{{this.name}}</option>
+        {{/each}}
+      </select>
+    </div>
+
+    <div class="lc-trade-arrow-row"><i class="fas fa-exchange-alt"></i></div>
+
+    <div class="lc-form-group">
+      <label>Trade With</label>
+      <p class="lc-field-hint">Select another character in the scene.</p>
+      <select id="lc-trade-target-actor">
+        <option value="">— Select target character —</option>
+        {{#each allActors}}
+        <option value="{{this.id}}">{{this.name}}</option>
+        {{/each}}
+      </select>
+    </div>
+
+    <button id="lc-trade-request-btn" class="lc-btn lc-btn-primary full-width" disabled>
+      <i class="fas fa-handshake"></i> Send Trade Request
+    </button>
+
+    {{#unless isPro}}
+    <p class="lc-tier-note">
+      <i class="fas fa-info-circle"></i> Free tier: up to {{freeLimit}} items per side per trade.
+    </p>
+    {{/unless}}
+
+  </div>
+
+</div>

@@ -1,0 +1,47 @@
+<div class="lc-view lc-crate-list-view">
+
+  <div class="lc-view-header">
+    <h2><i class="fas fa-box-open"></i> Party Loot Crates</h2>
+    <div class="lc-view-header-actions">
+      {{#unless isPro}}
+      <span class="lc-tier-badge">{{crates.length}} / {{limit}} Free</span>
+      {{/unless}}
+      <button id="lc-add-crate-btn" class="lc-btn lc-btn-primary {{#if atLimit}}disabled{{/if}}"
+              {{#if atLimit}}disabled{{/if}}>
+        <i class="fas fa-plus"></i> New Crate
+      </button>
+    </div>
+  </div>
+
+  {{#if crates.length}}
+  <div class="lc-crate-list">
+    {{#each crates}}
+    <div class="lc-crate-row" data-crate-id="{{this.id}}">
+      <div class="lc-crate-icon"><i class="fas fa-box-open"></i></div>
+      <div class="lc-crate-info">
+        <div class="lc-crate-name">{{this.name}}</div>
+        <div class="lc-crate-meta">
+          <span><i class="fas fa-scroll"></i> {{this.items.length}} item{{#if (gt this.items.length 1)}}s{{/if}}</span>
+          <span><i class="fas fa-users"></i> {{this.owners.length}} owner{{#if (gt this.owners.length 1)}}s{{/if}}</span>
+        </div>
+      </div>
+      <div class="lc-crate-actions">
+        {{#if ../isGM}}
+        <button class="lc-delete-btn lc-icon-btn danger" data-crate-id="{{this.id}}" title="Delete Crate">
+          <i class="fas fa-trash-alt"></i>
+        </button>
+        {{/if}}
+        <i class="fas fa-chevron-right lc-crate-arrow"></i>
+      </div>
+    </div>
+    {{/each}}
+  </div>
+  {{else}}
+  <div class="lc-empty-state">
+    <i class="fas fa-box-open lc-empty-icon"></i>
+    <p>No loot crates yet.</p>
+    <p class="lc-empty-sub">Create one to share items and currency with your party.</p>
+  </div>
+  {{/if}}
+
+</div>
